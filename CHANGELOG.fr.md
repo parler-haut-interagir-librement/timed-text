@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=87f60cf1af8b83c4756725483810d576b33303bb5410852739f79008ac0b0c61 -->
+<!-- phil-dev source-sha256=89b026c9c6733dd6467d3b68c8815d954241ae2f010cdbd3eabf20659203fef5 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/timed-text` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Les lignes d'un document WebVTT ou SRT étaient toutes découpées avant qu'une limite sur leur contenu s'applique : 2 Mo
+  de sauts de ligne prenaient près de 50 Mo de mémoire. `Limits` gagne `maxLines`, 1 000 000 par défaut, compté avant que
+  le document soit découpé ; au-delà, le lecteur lève `LimitExceeded` (audit P-47).
 
 ## 0.1.3-alpha - 2026-12-22
 
